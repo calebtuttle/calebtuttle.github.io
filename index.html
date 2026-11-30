@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caleb Tuttle — Product Engineer</title>
+  <meta
+    name="description"
+    content="Caleb Tuttle — Product Engineer at Holonym Foundation. First employee at Holonym, creator of Human ID, and Lead Developer on TridentMobile."
+  />
+  <meta name="author" content="Caleb Tuttle" />
+  <meta name="theme-color" content="#FFFFFF" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Caleb Tuttle — Product Engineer" />
+  <meta
+    property="og:description"
+    content="Product Engineer at Holonym Foundation. First employee at Holonym; built Human ID (0 to 200k+ verified users) and now lead development on TridentMobile."
+  />
+  <meta property="og:image" content="./headshot.png" />
+
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:creator" content="@0xCaleb" />
+  <meta name="twitter:title" content="Caleb Tuttle — Product Engineer" />
+  <meta
+    name="twitter:description"
+    content="Product Engineer at Holonym Foundation. First employee at Holonym; built Human ID (0 to 200k+ verified users) and now lead development on TridentMobile."
+  />
+  <meta name="twitter:image" content="./headshot.png" />
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --border: #D5E0D9;
+      --border-strong: #B4C8BC;
+
+      --navy: #162C4E;
+      --maroon: #5C222A;
+      --forest: #1E4D33;
+
+      --ink: #1E2329;
+      --ink-secondary: #3E444D;
+      --ink-muted: #666E78;
+
+      --font-serif: "EB Garamond", Georgia, "Times New Roman", serif;
+      --max-w: 760px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 19px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      font-feature-settings: "kern" 1, "liga" 1, "lnum" 1;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    a {
+      color: var(--maroon);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      transition: text-decoration-color 160ms ease, color 160ms ease;
+    }
+
+    a:hover {
+      color: var(--maroon);
+      text-decoration-color: var(--maroon);
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 1.5px solid var(--navy);
+      outline-offset: 4px;
+      border-radius: 1px;
+    }
+
+    /* Main Sheet */
+    .sheet {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px 88px;
+    }
+
+    /* Header / Top Bar */
+    .topbar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 32px 0 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 1.125rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .brand:hover {
+      color: var(--navy);
+      text-decoration-color: transparent;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 18px;
+    }
+
+    .location {
+      font-variant-caps: all-small-caps;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      padding-right: 18px;
+      border-right: 1px solid var(--border);
+    }
+
+    .nav-links {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--maroon);
+    }
+
+    .nav-links a {
+      color: var(--maroon);
+    }
+
+    .nav-links a:hover {
+      color: var(--maroon);
+      text-decoration-color: var(--maroon);
+    }
+
+    .nav-sep {
+      color: var(--border-strong);
+      user-select: none;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 168px;
+      gap: 48px;
+      align-items: start;
+      padding: 56px 0 40px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(2.2rem, 4.4vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--navy);
+    }
+
+    .hero-subtitle {
+      margin: 3px 0 22px;
+      font-size: 0.92rem;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--ink-muted);
+    }
+
+    .hero-subtitle a {
+      color: var(--maroon);
+    }
+
+    .hero-bio {
+      margin: 0;
+      max-width: 520px;
+      font-size: 1.08rem;
+      line-height: 1.66;
+      color: var(--ink);
+    }
+
+    /* Quiet Portrait Frame */
+    .portrait-frame {
+      margin: 4px 0 0;
+      background-color: var(--surface);
+    }
+
+    .portrait-plate {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: var(--surface);
+      border: 1px solid rgba(30, 77, 51, 0.48);
+      padding: 6px;
+    }
+
+    .portrait-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .portrait-inner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    /* Sections */
+    .section {
+      padding: 36px 0;
+    }
+
+    .section-heading {
+      margin: 0 0 14px;
+      font-size: 0.98rem;
+      font-weight: 500;
+      font-variant-caps: all-small-caps;
+      letter-spacing: 0.1em;
+      color: var(--navy);
+    }
+
+    /* Aligned Editorial Ledger Rows */
+    .ledger-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 205px minmax(0, 1fr);
+      gap: 32px;
+      padding: 24px 0 0;
+    }
+
+    .ledger-row + .ledger-row {
+      padding-top: 30px;
+    }
+
+    .row-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .work-name {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--navy);
+    }
+
+    .work-link {
+      display: inline;
+      color: var(--maroon);
+    }
+
+    .work-link .arrow {
+      display: inline-block;
+      margin-left: 3px;
+      font-size: 0.8em;
+      color: #875C62;
+      transition: color 160ms ease, transform 160ms ease;
+    }
+
+    .work-link:hover .arrow {
+      color: var(--maroon);
+      transform: translate(1.5px, -1.5px);
+    }
+
+    .row-copy {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.66;
+      color: var(--ink-secondary);
+    }
+
+    /* How I Work labels */
+    .principle-label {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--navy);
+    }
+
+    /* Outside Work — Full-Width Sentence */
+    .outside-copy {
+      padding-top: 24px;
+    }
+
+    /* Appendix — Quiet Expandable Disclosures */
+    .tech-section {
+      padding: 36px 0 48px;
+    }
+
+    .tech-details {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tech-details + .tech-details {
+      border-top: none;
+    }
+
+    .tech-summary {
+      list-style: none;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .tech-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .tech-summary-label {
+      font-size: 0.98rem;
+      font-weight: 500;
+      font-variant-caps: all-small-caps;
+      letter-spacing: 0.1em;
+      color: var(--navy);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      transition: text-decoration-color 160ms ease;
+    }
+
+    .tech-summary:hover .tech-summary-label {
+      text-decoration-color: var(--maroon);
+    }
+
+    .tech-summary-toggle {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--ink-muted);
+      transition: color 160ms ease;
+    }
+
+    .tech-summary:hover .tech-summary-toggle {
+      color: var(--maroon);
+    }
+
+    .tech-summary-toggle .state-open {
+      display: none;
+    }
+
+    .tech-details[open] .tech-summary-toggle .state-closed {
+      display: none;
+    }
+
+    .tech-details[open] .tech-summary-toggle .state-open {
+      display: inline;
+    }
+
+    .tech-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--border);
+    }
+
+    .tech-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tech-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .tech-table th,
+    .tech-table td {
+      padding: 13px 0;
+      text-align: left;
+      vertical-align: baseline;
+      font-weight: 400;
+    }
+
+    .tech-table th {
+      width: 205px;
+      padding-right: 32px;
+      font-size: 0.94rem;
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    .tech-table td {
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    .resume-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--border);
+    }
+
+    .resume-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .resume-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .resume-table td {
+      padding: 13px 0;
+      text-align: left;
+      vertical-align: baseline;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    .resume-org {
+      width: 34%;
+      padding-right: 20px;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    .resume-role {
+      padding-right: 20px;
+      color: var(--ink-secondary);
+    }
+
+    .resume-dates {
+      width: 120px;
+      text-align: right;
+      white-space: nowrap;
+      font-style: italic;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-identity {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .footer-name {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    .footer-location {
+      font-variant-caps: all-small-caps;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      padding-left: 14px;
+      border-left: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 680px) {
+      html {
+        font-size: 18px;
+      }
+
+      .sheet {
+        padding: 0 22px 64px;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 24px 0 18px;
+      }
+
+      .topbar-right {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .location {
+        padding-right: 0;
+        border-right: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 44px 0 44px;
+      }
+
+      .portrait-frame {
+        max-width: 156px;
+        margin-top: 0;
+      }
+
+      .section {
+        padding: 40px 0;
+      }
+
+      .ledger-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 20px 0 0;
+      }
+
+      .ledger-row + .ledger-row {
+        padding-top: 26px;
+      }
+
+      .outside-copy {
+        padding-top: 20px;
+      }
+
+      .tech-table th {
+        width: 132px;
+        padding-right: 16px;
+      }
+
+      .resume-table tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 2px 12px;
+        padding: 12px 0;
+      }
+
+      .resume-table td {
+        padding: 0;
+      }
+
+      .resume-org {
+        width: auto;
+        padding-right: 0;
+      }
+
+      .resume-role {
+        grid-column: 1 / -1;
+        order: 3;
+        padding-right: 0;
+      }
+
+      .resume-dates {
+        width: auto;
+        order: 2;
+      }
+    }
+
+    /* Print */
+    @media print {
+      .sheet {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .hero {
+        padding: 28px 0;
+      }
+
+      .section {
+        padding: 24px 0;
+      }
+
+      .tech-summary-toggle {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="topbar">
+      <a href="#" class="brand">Caleb Tuttle</a>
+
+      <div class="topbar-right">
+        <span class="location">US Eastern Time</span>
+
+        <nav class="nav-links" aria-label="Primary links">
+          <a href="https://github.com/calebtuttle" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span class="nav-sep" aria-hidden="true">&middot;</span>
+          <a href="https://x.com/0xCaleb" target="_blank" rel="noopener noreferrer">X</a>
+          <span class="nav-sep" aria-hidden="true">&middot;</span>
+          <a href="https://www.linkedin.com/in/caleb-tuttle-20bbb2126/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Introduction">
+        <div>
+          <h1 class="hero-title">Product Engineer</h1>
+          <p class="hero-subtitle">
+            at <a href="https://human.tech" target="_blank" rel="noopener noreferrer">Holonym Foundation</a>
+          </p>
+          <p class="hero-bio">
+            I joined
+            <a href="https://human.tech" target="_blank" rel="noopener noreferrer" class="work-link">Holonym</a>
+            in 2022 as the first employee. I built Holonym&rsquo;s Human ID product and scaled it
+            from zero to 200k+ verified users. I now lead development on
+            <a href="https://human.tech/tridentmobile" target="_blank" rel="noopener noreferrer" class="work-link">TridentMobile</a>.
+            I enjoy working across the full application stack, weighing in on product decisions,
+            talking directly with users, and building on small teams of two to five.
+          </p>
+        </div>
+
+        <figure class="portrait-frame">
+          <div class="portrait-plate">
+            <div class="portrait-inner">
+              <img
+                src="./headshot.png"
+                alt="Caleb Tuttle"
+                width="154"
+                height="154"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </figure>
+      </section>
+
+      <section class="section" aria-labelledby="current-work-heading">
+        <h2 class="section-heading" id="current-work-heading">Current Work</h2>
+
+        <div class="ledger-list">
+          <article class="ledger-row">
+            <div class="row-left">
+              <h3 class="work-name">
+                <a
+                  href="https://human.tech/tridentmobile"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="work-link"
+                >TridentMobile<span class="arrow" aria-hidden="true">&#8599;</span></a>
+              </h3>
+            </div>
+            <p class="row-copy">
+              A platform making it easier for people to interact with Barbados government services,
+              built to save millions of citizen and government worker hours per year. I own the full
+              application stack&mdash;architecture, implementation, and DevOps&mdash;while
+              collaborating directly with teammates and Barbados government staff on product ideas,
+              design, and integration.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="past-work-heading">
+        <h2 class="section-heading" id="past-work-heading">Past Work</h2>
+
+        <div class="ledger-list">
+          <article class="ledger-row">
+            <div class="row-left">
+              <h3 class="work-name">
+                <a
+                  href="https://passport.human.tech/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="work-link"
+                >Human Passport<span class="arrow" aria-hidden="true">&#8599;</span></a>
+              </h3>
+            </div>
+            <p class="row-copy">
+              Built and scaled <strong>Human ID</strong>&mdash;a zero-knowledge identity
+              product&mdash;from zero to 200k+ users before Holonym
+              <a href="https://human.tech/blog/from-gitcoin-passport-to-human-passport-we-re-now-part-of-human-tech" target="_blank" rel="noopener noreferrer" class="work-link">acquired Gitcoin Passport</a>
+              and folded Human ID into it. After the acquisition, I worked closely with the
+              Passport team to maintain and improve both products.
+            </p>
+          </article>
+
+          <article class="ledger-row">
+            <div class="row-left">
+              <h3 class="work-name">
+                <a
+                  href="https://human.tech"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="work-link"
+                >Holonym Ecosystem<span class="arrow" aria-hidden="true">&#8599;</span></a>
+              </h3>
+            </div>
+            <p class="row-copy">
+              Since 2022, I have also contributed across other teams at Holonym, including the
+              <a href="https://human.tech/wallet" target="_blank" rel="noopener noreferrer" class="work-link">wallet</a>,
+              the
+              <a href="https://human.tech/network" target="_blank" rel="noopener noreferrer" class="work-link">network</a>,
+              <a href="https://human.tech/shield" target="_blank" rel="noopener noreferrer" class="work-link">Shield</a>,
+              and the
+              <a href="https://human.tech/clean-sdk" target="_blank" rel="noopener noreferrer" class="work-link">Clean SDK</a>.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="how-heading">
+        <h2 class="section-heading" id="how-heading">How I Work</h2>
+
+        <div class="ledger-list">
+          <div class="ledger-row">
+            <div class="row-left">
+              <h3 class="principle-label">Fullstack ownership</h3>
+            </div>
+            <p class="row-copy">
+              I enjoy working across the entire application&mdash;architecture, code, and
+              deployment&mdash;carrying features from early conversations into production,
+              especially where sensitive user data is on the line.
+            </p>
+          </div>
+
+          <div class="ledger-row">
+            <div class="row-left">
+              <h3 class="principle-label">Direct product collaboration</h3>
+            </div>
+            <p class="row-copy">
+              I like weighing in on product decisions, collaborating on design, and talking
+              directly with users rather than working at arm&rsquo;s length from the problem.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="outside-heading">
+        <h2 class="section-heading" id="outside-heading">Outside Work</h2>
+
+        <div class="ledger-list">
+          <p class="row-copy outside-copy">
+            Outside of work, I enjoy spending time with my wife, playing ultimate frisbee, and lifting weights.
+          </p>
+        </div>
+      </section>
+
+      <section class="tech-section" aria-label="Appendix">
+        <details class="tech-details">
+          <summary class="tech-summary">
+            <span class="tech-summary-label">Technical Stack</span>
+            <span class="tech-summary-toggle" aria-hidden="true">
+              <span class="state-closed">Show</span>
+              <span class="state-open">Hide</span>
+            </span>
+          </summary>
+
+          <table class="tech-table">
+            <tbody>
+              <tr>
+                <th scope="row">Languages</th>
+                <td>Rust, TypeScript</td>
+              </tr>
+              <tr>
+                <th scope="row">Build &amp; Delivery</th>
+                <td>GitHub Actions, Docker</td>
+              </tr>
+              <tr>
+                <th scope="row">Databases</th>
+                <td>SQL, MongoDB, DynamoDB</td>
+              </tr>
+              <tr>
+                <th scope="row">Cloud</th>
+                <td>Mostly AWS, some Azure and GCP</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+
+        <details class="tech-details">
+          <summary class="tech-summary">
+            <span class="tech-summary-label">Resume</span>
+            <span class="tech-summary-toggle" aria-hidden="true">
+              <span class="state-closed">Show</span>
+              <span class="state-open">Hide</span>
+            </span>
+          </summary>
+
+          <table class="resume-table">
+            <tbody>
+              <tr>
+                <td class="resume-org">Holonym Foundation</td>
+                <td class="resume-role">Founding Engineer</td>
+                <td class="resume-dates">2022&ndash;Present</td>
+              </tr>
+              <tr>
+                <td class="resume-org">TaxSlayer</td>
+                <td class="resume-role">Software Engineer</td>
+                <td class="resume-dates">2021&ndash;2022</td>
+              </tr>
+              <tr>
+                <td class="resume-org">Belmont University</td>
+                <td class="resume-role">BS, Philosophy and Computer Science</td>
+                <td class="resume-dates">2017&ndash;2020</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-identity">
+        <span class="footer-name">Caleb Tuttle</span>
+        <span class="footer-location">US Eastern Time</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Footer links">
+        <a href="https://github.com/calebtuttle" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="nav-sep" aria-hidden="true">&middot;</span>
+        <a href="https://x.com/0xCaleb" target="_blank" rel="noopener noreferrer">X</a>
+        <span class="nav-sep" aria-hidden="true">&middot;</span>
+        <a href="https://www.linkedin.com/in/caleb-tuttle-20bbb2126/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
